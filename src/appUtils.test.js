@@ -101,6 +101,13 @@ describe("colours", () => {
     ]);
   });
 
+  test("an absent X is not credited to a consumed square", () => {
+    // WHICX vs WHICH: the X is nowhere in the solution, so it stays gray.
+    expect(getColors([..."WHICH"], [..."WHICX"])).toEqual([
+      "green", "green", "green", "green", "gray",
+    ]);
+  });
+
   test("a repeated letter is only credited once", () => {
     // RICE has a single E, so only the first E of EERY goes orange.
     expect(getColors([..."RICE"], [..."EERY"])).toEqual([
