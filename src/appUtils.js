@@ -5,20 +5,23 @@ export function getColors(solution, currAnswer) {
   let colors = Array(solution.length).fill("gray");
   const solutionChars = solution.map((char) => convertFromLastLetter(char));
   const currAnsChars = currAnswer.map((char) => convertFromLastLetter(char));
+  // A credited solution letter is blanked out with null rather than a letter,
+  // so that guessing that letter cannot match an already-used square.
   for (let i = 0; i < solutionChars.length; i++) {
     if (solutionChars[i] === " ") continue;
     if (currAnsChars[i] === solutionChars[i]) {
       colors[i] = "green";
-      solutionChars[i] = "X";
+      solutionChars[i] = null;
     }
   }
 
   for (let i = 0; i < solutionChars.length; i++) {
     if (solutionChars[i] === " " || colors[i] === "green") continue;
+    if (!currAnsChars[i]) continue;
     const index = solutionChars.indexOf(currAnsChars[i]);
     if (index !== -1) {
       colors[i] = "orange";
-      solutionChars[index] = "X";
+      solutionChars[index] = null;
     }
   }
   return colors;
