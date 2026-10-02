@@ -14,6 +14,12 @@ export const isEnglish = (language) => language === LANGUAGES.english;
 // text around the board and the order the squares are filled in.
 export const getDirection = (language) => (isEnglish(language) ? "ltr" : "rtl");
 
+// The squares flip in reading order: an English row starts from the leftmost
+// square, a Hebrew one from the rightmost. The stagger is the same length
+// either way, so getMaxDelay is unaffected.
+export const getFlipDelay = (index, nSquares, language) =>
+  isEnglish(language) ? index + 1 : nSquares - index;
+
 // English guesses are compared case-insensitively and the board is uppercase,
 // so solutions are normalised once, when a riddle group arrives, rather than at
 // every comparison.

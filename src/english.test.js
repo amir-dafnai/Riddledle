@@ -36,6 +36,9 @@ const renderBoard = (riddle, guesses = []) =>
 const squareText = (container) =>
   [...container.querySelectorAll(".square")].map((el) => el.textContent);
 
+const squareDelays = (container) =>
+  [...container.querySelectorAll(".square")].map((el) => el.style.animationDelay);
+
 describe("english riddle rendering", () => {
   test("the definition is laid out left to right", () => {
     renderBoard(englishRiddle);
@@ -50,12 +53,24 @@ describe("english riddle rendering", () => {
     expect(squareText(container).slice(0, 5)).toEqual(["E", "A", "T", "E", "R"]);
   });
 
+  test("the squares flip from the left", () => {
+    const { container } = renderBoard(englishRiddle, [[..."EATER"]]);
+    // The leftmost square goes first, so its delay is the shortest.
+    expect(squareDelays(container).slice(0, 5)).toEqual([
+      "80ms", "160ms", "240ms", "320ms", "400ms",
+    ]);
+  });
+
   test("the hebrew board is still laid out right to left", () => {
     const { container } = renderBoard(hebrewRiddle, [[..."פריז"].reverse()]);
     const heading = screen.getByRole("heading", { level: 1 });
     expect(heading).toHaveAttribute("dir", "rtl");
     // Display order: the last letter of the word sits in the leftmost square.
     expect(squareText(container).slice(0, 4)).toEqual(["ז", "י", "ר", "פ"]);
+    // ...and flips from the right, so the rightmost square goes first.
+    expect(squareDelays(container).slice(0, 4)).toEqual([
+      "320ms", "240ms", "160ms", "80ms",
+    ]);
   });
 });
 

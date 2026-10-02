@@ -48,6 +48,7 @@ export const RiddleAndSquares = ({
         handleKeyDown={handleKeyDown}
         solution={riddle.solution}
         gameEnded={gameEnded}
+        language={language}
       />
     </div>
   );

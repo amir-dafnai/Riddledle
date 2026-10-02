@@ -8,7 +8,8 @@ export function Riddle({
   guesses,
   handleKeyDown,
   solution,
-  gameEnded
+  gameEnded,
+  language
 }) {
   const allStyles = calcStyles(guesses, solution);
   const riddleSquares = [];
@@ -32,6 +33,7 @@ export function Riddle({
           styles={allStyles[i]}
           handleKeyDown={i === guesses.length ? handleKeyDown : null}
           gameEnded={gameEnded}
+          language={language}
         />
       </div>
     );

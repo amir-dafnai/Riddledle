@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { AnimationDelay } from "./Consts";
+import { getFlipDelay } from "./language";
 
 
 function Square({ value, color, delay }) {
@@ -18,7 +19,7 @@ function InvisibleSquare() {
   return <div className="invisibleSquare"> </div>;
 }
 
-export function RowOfSquares({ nSquares, currGuess, styles, handleKeyDown , gameEnded }) {
+export function RowOfSquares({ nSquares, currGuess, styles, handleKeyDown , gameEnded, language }) {
   useEffect(() => {
     if (handleKeyDown == null) return;
     window.addEventListener("keydown", handleKeyDown);
@@ -34,7 +35,7 @@ export function RowOfSquares({ nSquares, currGuess, styles, handleKeyDown , game
           key={i}
           value={currGuess[i]}
           color={styleClass(i)}
-          delay={nSquares - i}
+          delay={getFlipDelay(i, nSquares, language)}
         ></Square>
       );
     } else squaresRow.push(<InvisibleSquare key={i}> </InvisibleSquare>);
