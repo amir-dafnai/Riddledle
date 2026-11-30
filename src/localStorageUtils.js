@@ -50,3 +50,11 @@ export const getFavoritesOnly = () => {
 export const storeFavoritesOnly = (favoritesOnly) => {
   localStorage.setItem("favoritesOnly", favoritesOnly ? "true" : "false");
 };
+
+export const getFavoritesIntroSeen = () => {
+  return localStorage.getItem("favoritesIntroSeen") === "true";
+};
+
+export const storeFavoritesIntroSeen = () => {
+  localStorage.setItem("favoritesIntroSeen", "true");
+};

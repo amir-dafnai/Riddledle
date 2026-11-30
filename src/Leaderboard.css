@@ -237,3 +237,60 @@ tr {
   font-size: 13px;
   font-style: italic;
 }
+
+/* One-time favorites intro note */
+.favorites-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #26241c;
+  border: 1px solid #4a4220;
+  color: #d8d2b8;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: right;
+}
+
+.favorites-intro b {
+  color: #f5c518;
+  font-weight: normal;
+}
+
+.favorites-intro-star {
+  color: #f5c518;
+  vertical-align: -1px;
+}
+
+.favorites-intro-close {
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  color: #8a8a8a;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+.favorites-intro-close:hover {
+  color: white;
+}
+
+/* Gentle gold pulse on the corner star while the intro is showing */
+.favorites-toggle.pulse {
+  animation: favorites-pulse 1.6s ease-in-out 4;
+}
+
+@keyframes favorites-pulse {
+  0%,
+  100% {
+    color: #5f5f5f;
+    transform: scale(1);
+  }
+  50% {
+    color: #f5c518;
+    transform: scale(1.15);
+  }
+}

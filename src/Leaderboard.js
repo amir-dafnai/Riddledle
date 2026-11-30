@@ -5,6 +5,8 @@ import {
   getUserData,
   getFavoritesOnly,
   storeFavoritesOnly,
+  getFavoritesIntroSeen,
+  storeFavoritesIntroSeen,
 } from "./localStorageUtils";
 import { fetchFavorites, addFavorite, removeFavorite } from "./Stats";
 import { getHMSFormat } from "./appUtils";
@@ -254,9 +256,30 @@ const TableNavigation = ({ mode, setMode }) => {
   );
 };
 
-const FavoritesToggle = ({ favoritesOnly, setFavoritesOnly }) => (
+// One-time note introducing favorites, shown until the user dismisses it.
+const FavoritesIntro = ({ onClose }) => (
+  <div className="favorites-intro" dir="rtl">
+    <span>
+      <FaStar className="favorites-intro-star" /> חדש! סמנו חברים בכוכב בטבלת
+      הדירוג המצטבר, ואז לחצו על <b>מועדפים</b> כדי לראות רק אותם
+    </span>
+    <button
+      className="favorites-intro-close"
+      onClick={onClose}
+      aria-label="סגור"
+    >
+      ✕
+    </button>
+  </div>
+);
+
+const FavoritesToggle = ({ favoritesOnly, setFavoritesOnly, pulse }) => (
   <button
-    className={"favorites-toggle" + (favoritesOnly ? " active" : "")}
+    className={
+      "favorites-toggle" +
+      (favoritesOnly ? " active" : "") +
+      (pulse ? " pulse" : "")
+    }
     onClick={() => setFavoritesOnly(!favoritesOnly)}
     title={favoritesOnly ? "הצג את כולם" : "מועדפים בלבד"}
     aria-label="מועדפים בלבד"
@@ -350,7 +373,14 @@ function Leaderboard({ leaderBoardStats, isMultiRiddle }) {
   const canUseFavorites = Boolean(email) && String(email).includes("@");
   const [favorites, setFavorites] = useState([]);
   const [favoritesOnly, setFavoritesOnlyState] = useState(getFavoritesOnly);
+  const [showIntro, setShowIntro] = useState(() => !getFavoritesIntroSeen());
   const todayWinners = getTodaysPLayers(email, leaderBoardStats.globalStats);
+
+  const dismissIntro = () => {
+    if (!showIntro) return;
+    setShowIntro(false);
+    storeFavoritesIntroSeen();
+  };
 
   useEffect(() => {
     if (!canUseFavorites) return;
@@ -360,11 +390,13 @@ function Leaderboard({ leaderBoardStats, isMultiRiddle }) {
   }, [canUseFavorites, email]);
 
   const setFavoritesOnly = (value) => {
+    dismissIntro();
     setFavoritesOnlyState(value);
     storeFavoritesOnly(value);
   };
 
   const onToggleFavorite = async (player) => {
+    dismissIntro();
     const isFavorite = favorites.some((f) => f.email === player.email);
     const previous = favorites;
     setFavorites(
@@ -389,7 +421,11 @@ function Leaderboard({ leaderBoardStats, isMultiRiddle }) {
           <FavoritesToggle
             favoritesOnly={favoritesOnly}
             setFavoritesOnly={setFavoritesOnly}
+            pulse={showIntro}
           />
+        )}
+        {canUseFavorites && showIntro && (
+          <FavoritesIntro onClose={dismissIntro} />
         )}
         <TableView
           mode={mode}
