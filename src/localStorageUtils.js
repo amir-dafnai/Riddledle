@@ -42,3 +42,11 @@ export const getScore = () => {
 export const storeScore = (score) => {
   localStorage.setItem("score", score);
 };
+
+export const getFavoritesOnly = () => {
+  return localStorage.getItem("favoritesOnly") === "true";
+};
+
+export const storeFavoritesOnly = (favoritesOnly) => {
+  localStorage.setItem("favoritesOnly", favoritesOnly ? "true" : "false");
+};

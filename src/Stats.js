@@ -27,6 +27,34 @@ export const fetchStats = async (email) => {
   return data.stats;
 };
 
+export const fetchFavorites = async (email) => {
+  const response = await fetch(
+    `${getUrl()}get_favorites?&email=${encodeURIComponent(email)}`
+  );
+  if (!response.ok) throw new Error("failed to fetch favorites");
+  const data = await response.json();
+  return data.favorites;
+};
+
+const postFavorite = async (endpoint, body) => {
+  const response = await fetch(`${getUrl()}${endpoint}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (!response.ok) throw new Error(`${endpoint} failed`);
+};
+
+export const addFavorite = (email, friendEmail, friendName) =>
+  postFavorite("add_favorite", {
+    email,
+    friend_email: friendEmail,
+    friend_name: friendName,
+  });
+
+export const removeFavorite = (email, friendEmail) =>
+  postFavorite("remove_favorite", { email, friend_email: friendEmail });
+
 export const fetchGlobalStats = async (riddleGroup) => {
   const groupID = riddleGroup.group.length > 1 ? riddleGroup.id : -1;
   const riddleID = groupID !== -1 ? -1 : riddleGroup.id; //the group id is equal to the single riddle id
@@ -45,6 +73,7 @@ const fetchAndStoreGlobalStats = async (riddleGroup, setStats) => {
     allTimeWinners: data.all_time_winners,
     weeklyWinners: data.weekly_winners,
     personalScores: data.personal_scores,
+    todayPlayers: data.today_players,
   };
   setStats((prevStats) => ({ ...prevStats, leaderBoardStats: newStats }));
   storeLeaderBoardStats(newStats);
