@@ -55,6 +55,26 @@ export const addFavorite = (email, friendEmail, friendName) =>
 export const removeFavorite = (email, friendEmail) =>
   postFavorite("remove_favorite", { email, friend_email: friendEmail });
 
+// Daily chat. Both return {status, data}; status 403 means the user may not use
+// today's chat (didn't play, or the riddle has changed since), 429 = too fast.
+export const fetchChatMessages = async (email, afterId = 0) => {
+  const response = await fetch(
+    `${getUrl()}chat/messages?email=${encodeURIComponent(email)}&after_id=${afterId}`
+  );
+  const data = await response.json().catch(() => ({}));
+  return { status: response.status, data };
+};
+
+export const sendChatMessage = async (email, userName, text) => {
+  const response = await fetch(`${getUrl()}chat/send`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, user_name: userName, text }),
+  });
+  const data = await response.json().catch(() => ({}));
+  return { status: response.status, data };
+};
+
 export const fetchGlobalStats = async (riddleGroup) => {
   const groupID = riddleGroup.group.length > 1 ? riddleGroup.id : -1;
   const riddleID = groupID !== -1 ? -1 : riddleGroup.id; //the group id is equal to the single riddle id

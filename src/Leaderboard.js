@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { FaStar, FaRegStar } from "react-icons/fa";
+import { FaStar, FaRegStar, FaRegCommentDots } from "react-icons/fa";
 import "./Leaderboard.css";
 import {
   getUserData,
@@ -365,7 +365,7 @@ const TableView = ({
   );
 };
 
-function Leaderboard({ leaderBoardStats, isMultiRiddle }) {
+function Leaderboard({ leaderBoardStats, isMultiRiddle, onOpenChat }) {
   const navigate = useNavigate();
   const [mode, setMode] = useState("today");
   const userData = getUserData();
@@ -423,6 +423,17 @@ function Leaderboard({ leaderBoardStats, isMultiRiddle }) {
             setFavoritesOnly={setFavoritesOnly}
             pulse={showIntro}
           />
+        )}
+        {onOpenChat && (
+          <button
+            className="chat-corner-button"
+            onClick={onOpenChat}
+            title="צ'אט החידה"
+            aria-label="צ'אט החידה"
+          >
+            <FaRegCommentDots />
+            <span className="favorites-toggle-label">צ'אט</span>
+          </button>
         )}
         {canUseFavorites && showIntro && (
           <FavoritesIntro onClose={dismissIntro} />

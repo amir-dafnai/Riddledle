@@ -1,0 +1,153 @@
+.daily-chat {
+  width: 100%;
+  max-width: 320px;
+  height: 50vh;
+  height: 50dvh;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #1a1a1c;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+  font-family: "Arial", sans-serif;
+  text-align: right;
+  /* The end-of-game popup is .unselectable; Safari won't let you type into an
+     input under user-select: none, and people may want to copy messages. */
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.daily-chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.daily-chat-title {
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.daily-chat-back {
+  background: transparent;
+  border: none;
+  color: gray;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+}
+
+.daily-chat-back:hover {
+  color: white;
+}
+
+.daily-chat-messages {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 2px;
+}
+
+.daily-chat-empty {
+  margin: auto;
+  color: #8a8a8a;
+  font-size: 14px;
+  text-align: center;
+}
+
+.daily-chat-message {
+  align-self: flex-start;
+  max-width: 85%;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #26272a;
+  color: white;
+  overflow-wrap: anywhere;
+}
+
+.daily-chat-message.mine {
+  align-self: flex-end;
+  background: #384b36;
+}
+
+.daily-chat-meta {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-size: 11px;
+  margin-bottom: 2px;
+}
+
+.daily-chat-name {
+  color: #b5b5b5;
+  font-weight: bold;
+}
+
+.daily-chat-time {
+  color: #6f6f6f;
+}
+
+.daily-chat-text {
+  font-size: 14px;
+  line-height: 1.35;
+  white-space: pre-wrap;
+}
+
+.daily-chat-notice {
+  color: #f5c518;
+  font-size: 12px;
+  text-align: center;
+}
+
+.daily-chat-input-row {
+  display: flex;
+  gap: 6px;
+}
+
+.daily-chat-input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #444;
+  background: #121212;
+  color: white;
+  font-size: 16px; /* 16px keeps iOS from zooming in on focus */
+  font-family: inherit;
+  direction: rtl;
+}
+
+.daily-chat-input:focus {
+  outline: none;
+  border-color: #6aaa64;
+}
+
+.daily-chat-send {
+  padding: 0 14px;
+  border-radius: 8px;
+  border: none;
+  background: #6aaa64;
+  color: white;
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.daily-chat-send:disabled {
+  background: #3a3a3a;
+  color: #777;
+  cursor: default;
+}
+
+.daily-chat-counter {
+  font-size: 11px;
+  color: #8a8a8a;
+  text-align: left;
+}
